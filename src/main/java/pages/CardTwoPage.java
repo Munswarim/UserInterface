@@ -1,18 +1,17 @@
 package pages;
 
+import java.nio.file.Path;
+import java.util.List;
+
 import com.microsoft.playwright.FileChooser;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 import enums.Interest;
 
-import java.nio.file.Path;
-import java.util.List;
-
-public class CardTwoPage extends BasePage {
+public class CardTwoPage extends GamePage {
 
     private static final String FORM = ".avatar-and-interests";
-    private static final String PAGE_INDICATOR = ".avatar-and-interests .page-indicator";
     private static final String UPLOAD_LINK = ".avatar-and-interests__upload-button";
     private static final String AVATAR_IMAGE = ".avatar-and-interests__avatar-image";
     private static final String NEXT_BUTTON = ".avatar-and-interests-page__buttons button";
@@ -21,17 +20,12 @@ public class CardTwoPage extends BasePage {
     private static final String UNSELECT_ALL_BOX = "label[for='interest_unselectall'] .checkbox__box";
 
     private static final String PAGINATION_TEXT = "2 / 4";
-    private static final String NEXT = "Next";
 
     public CardTwoPage(Page page) {
-        super(page);
+        super(page, FORM, PAGINATION_TEXT);
     }
 
-    public boolean isOpened() {
-        return isVisible(FORM) && textOf(PAGE_INDICATOR).equals(PAGINATION_TEXT);
-    }
-
-    public void completeProfile(List<Interest> interests, Path avatarImagePath) {
+    public void addProfileDetailsAndClickNext(List<Interest> interests, Path avatarImagePath) {
         waitForVisible(FORM);
         chooseInterests(interests);
         uploadAvatar(avatarImagePath);

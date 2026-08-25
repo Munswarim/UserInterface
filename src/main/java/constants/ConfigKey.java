@@ -10,7 +10,6 @@ public final class ConfigKey {
     public static final String VIEWPORT_WIDTH = "viewport.width";
     public static final String VIEWPORT_HEIGHT = "viewport.height";
     public static final String AVATAR_IMAGE = "avatar.image";
-    public static final String REQUIRED_INTEREST_COUNT = "required.interest.count";
 
     private ConfigKey() {
     }

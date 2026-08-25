@@ -1,5 +1,7 @@
 package config;
 
+import java.util.Objects;
+
 import org.slf4j.LoggerFactory;
 
 import com.microsoft.playwright.Browser;
@@ -21,9 +23,8 @@ public final class DriverFactory {
     public static Page createPage() {
         Playwright playwright = Playwright.create();
         Browser browser = launchBrowser(playwright);
-        Browser.NewContextOptions contextOptions = new Browser
-            .NewContextOptions()
-            .setViewportSize(Config.viewportWidth(), Config.viewportHeight());
+        Browser.NewContextOptions contextOptions =
+            new Browser.NewContextOptions().setViewportSize(Config.viewportWidth(), Config.viewportHeight());
         BrowserContext context = browser.newContext(contextOptions);
         context.setDefaultTimeout(Config.timeoutMs());
         Page page = context.newPage();
@@ -61,7 +62,10 @@ public final class DriverFactory {
             .setHeadless(Config.headless())
             .setSlowMo(Config.slowMoMs());
 
-        return switch (Config.browser()) {
+        String browserName = Config.browser();
+        Objects.requireNonNull(browserName, "Browser name cannot be null");
+
+        return switch (browserName) {
             case "firefox" -> playwright.firefox().launch(options);
             case "webkit" -> playwright.webkit().launch(options);
             case "chromium" -> playwright.chromium().launch(options);

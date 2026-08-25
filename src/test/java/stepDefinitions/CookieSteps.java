@@ -1,24 +1,23 @@
 package stepDefinitions;
 
+import org.testng.Assert;
+
+import components.CookiesPopup;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import org.testng.Assert;
 
 public class CookieSteps {
 
     @When("User accepts cookies")
     public void acceptCookies() {
-        if (TestContext.homePage().isOpened()) {
-            TestContext.homePage().startGame();
-        }
-        TestContext.cookiesPopup().waitUntilDisplayed();
-        Assert.assertTrue(TestContext.cookiesPopup().isDisplayed(), "Cookies popup should be displayed");
-        TestContext.cookiesPopup().accept();
+        CookiesPopup cookiesPopup = TestContext.cardOnePage().cookiesPopup();
+        cookiesPopup.waitUntilDisplayed();
+        Assert.assertTrue(cookiesPopup.isDisplayed(), "Cookies popup should be displayed");
+        cookiesPopup.clickNotReallyButton();
     }
 
     @Then("Cookies popup is closed")
     public void cookiesPopupIsClosed() {
-        Assert.assertTrue(TestContext.cookiesPopup().isClosed(), "Cookies popup should be closed");
+        Assert.assertTrue(TestContext.cardOnePage().cookiesPopup().isClosed(), "Cookies popup should be closed");
     }
 }

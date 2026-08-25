@@ -26,6 +26,9 @@ public enum Interest {
     MULLETS("Mullets"),
     CINNAMON("Cinnamon");
 
+    private static final List<Interest> VALUES = Arrays.asList(values());
+    private static final int SIZE = VALUES.size();
+
     private final String label;
 
     Interest(String label) {
@@ -37,12 +40,10 @@ public enum Interest {
     }
 
     public static List<Interest> random(int count) {
-        if (count < 1 || count > values().length) {
-            throw new IllegalArgumentException("Interest count must be between 1 and " + values().length);
+        if (count < 1 || count > SIZE) {
+            throw new IllegalArgumentException("Interest count must be between 1 and " + SIZE);
         }
-
-        List<Interest> interests = Arrays.asList(values());
-        Collections.shuffle(interests);
-        return interests.subList(0, count);
+        Collections.shuffle(VALUES);
+        return new ArrayList<>(VALUES.subList(0, count));
     }
 }

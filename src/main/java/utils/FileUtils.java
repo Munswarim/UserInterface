@@ -1,13 +1,13 @@
 package utils;
 
-import config.Config;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
 
 import org.slf4j.LoggerFactory;
+
+import config.Config;
 
 public final class FileUtils {
 
@@ -29,8 +29,11 @@ public final class FileUtils {
 
         try {
             LoggerFactory.getLogger(FileUtils.class).warn("Avatar image unexpectedly not found. Creating new image.");
-            Files.createDirectories(avatarPath.getParent());
-            Files.write(avatarPath, Base64.getDecoder().decode(TINY_PNG_BASE64));
+            Path directory = avatarPath.getParent();
+            if (directory != null) {
+                Files.createDirectories(directory);
+                Files.write(avatarPath, Base64.getDecoder().decode(TINY_PNG_BASE64));
+            }
         } catch (IOException e) {
             throw new IllegalStateException("Unable to create avatar image at " + avatarPath, e);
         }

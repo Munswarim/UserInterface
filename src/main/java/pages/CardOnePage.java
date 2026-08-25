@@ -6,10 +6,9 @@ import com.microsoft.playwright.Page;
 import enums.EmailExtension;
 import models.UserInfo;
 
-public class CardOnePage extends BasePage {
+public class CardOnePage extends GamePage {
 
     private static final String FORM = ".login-form";
-    private static final String PAGE_INDICATOR = ".login-form .page-indicator";
     private static final String PASSWORD_INPUT = ".login-form input[placeholder='Choose Password']";
     private static final String EMAIL_NAME_INPUT = ".login-form input[placeholder='Your email']";
     private static final String EMAIL_DOMAIN_INPUT = ".login-form input[placeholder='Domain']";
@@ -20,23 +19,18 @@ public class CardOnePage extends BasePage {
     private static final String NEXT_LINK = ".login-form .button--secondary";
 
     private static final String PAGINATION_TEXT = "1 / 4";
-    private static final String NEXT = "Next";
 
     public CardOnePage(Page page) {
-        super(page);
+        super(page, FORM, PAGINATION_TEXT);
     }
 
-    public boolean isOpened() {
-        return isVisible(FORM) && textOf(PAGE_INDICATOR).equals(PAGINATION_TEXT);
-    }
-
-    public void completeLogin(UserInfo userInfo) {
+    public void addCredentialsAndClickNext(UserInfo userInfo) {
         waitForVisible(FORM);
         locator(PASSWORD_INPUT).fill(userInfo.password());
         locator(EMAIL_NAME_INPUT).fill(userInfo.emailName());
         locator(EMAIL_DOMAIN_INPUT).fill(userInfo.emailDomain());
         selectEmailExtension(userInfo.emailExtension());
-        acceptTerms();
+        uncheckDoNotAcceptTerms();
         clickNext();
     }
 
@@ -47,7 +41,7 @@ public class CardOnePage extends BasePage {
             .click();
     }
 
-    private void acceptTerms() {
+    private void uncheckDoNotAcceptTerms() {
         if (locator(TERMS_CHECKBOX).isChecked()) {
             locator(TERMS_CHECKBOX_BOX).click();
         }

@@ -1,19 +1,16 @@
 package components;
 
-import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.WaitForSelectorState;
+import com.microsoft.playwright.options.BoundingBox;
 
-public class HelpForm {
+public class HelpForm extends BaseComponent {
 
     private static final String FORM = ".help-form";
-    private static final String HIDDEN_FORM = ".help-form.is-hidden";
+    private static final String FORM_TITLE = ".help-form__title";
     private static final String SEND_TO_BOTTOM_BUTTON = ".help-form__send-to-bottom-button";
 
-    private final Page page;
-
     public HelpForm(Page page) {
-        this.page = page;
+        super(page);
     }
 
     public boolean isDisplayed() {
@@ -22,11 +19,11 @@ public class HelpForm {
 
     public void hide() {
         page.locator(SEND_TO_BOTTOM_BUTTON).click();
-        page.locator(HIDDEN_FORM)
-            .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.waitForCondition(this::isContentHidden);
     }
 
     public boolean isContentHidden() {
-        return page.locator(HIDDEN_FORM).isVisible();
+        BoundingBox boundingBox = page.locator(FORM_TITLE).boundingBox();
+        return boundingBox.y > page.viewportSize().height;
     }
 }

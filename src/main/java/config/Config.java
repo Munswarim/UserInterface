@@ -1,10 +1,11 @@
 package config;
 
-import constants.ConfigKey;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
+
+import constants.ConfigDefault;
+import constants.ConfigKey;
 
 public final class Config {
 
@@ -15,39 +16,35 @@ public final class Config {
     }
 
     public static String baseUrl() {
-        return get(ConfigKey.BASE_URL, "https://userinyerface.com/");
+        return get(ConfigKey.BASE_URL, ConfigDefault.BASE_URL);
     }
 
     public static String browser() {
-        return get(ConfigKey.BROWSER, "chromium").trim().toLowerCase();
+        return get(ConfigKey.BROWSER, ConfigDefault.BROWSER).trim().toLowerCase();
     }
 
     public static boolean headless() {
-        return Boolean.parseBoolean(get(ConfigKey.HEADLESS, "true"));
+        return get(ConfigKey.HEADLESS, ConfigDefault.HEADLESS, Boolean.class);
     }
 
     public static int timeoutMs() {
-        return Integer.parseInt(get(ConfigKey.TIMEOUT_MS, "10000"));
+        return get(ConfigKey.TIMEOUT_MS, ConfigDefault.TIMEOUT_MS, Integer.class);
     }
 
     public static double slowMoMs() {
-        return Double.parseDouble(get(ConfigKey.SLOW_MO_MS, "0"));
+        return get(ConfigKey.SLOW_MO_MS, ConfigDefault.SLOW_MO_MS, Double.class);
     }
 
     public static int viewportWidth() {
-        return Integer.parseInt(get(ConfigKey.VIEWPORT_WIDTH, "1366"));
+        return get(ConfigKey.VIEWPORT_WIDTH, ConfigDefault.VIEWPORT_WIDTH, Integer.class);
     }
 
     public static int viewportHeight() {
-        return Integer.parseInt(get(ConfigKey.VIEWPORT_HEIGHT, "768"));
+        return get(ConfigKey.VIEWPORT_HEIGHT, ConfigDefault.VIEWPORT_HEIGHT, Integer.class);
     }
 
     public static String avatarImagePath() {
-        return get(ConfigKey.AVATAR_IMAGE, "src/test/resources/image/avatar_photo.png");
-    }
-
-    public static int requiredInterestCount() {
-        return Integer.parseInt(get(ConfigKey.REQUIRED_INTEREST_COUNT, "3"));
+        return get(ConfigKey.AVATAR_IMAGE, ConfigDefault.AVATAR_IMAGE);
     }
 
     private static String get(String key, String defaultValue) {
@@ -62,6 +59,23 @@ public final class Config {
         }
 
         return PROPERTIES.getProperty(key, defaultValue);
+    }
+
+    private static <T> T get(String key, String defaultValue, Class<T> dataType) {
+        String value = get(key, defaultValue);
+        try {
+            if (dataType.equals(Integer.class)) {
+                return dataType.cast(Integer.parseInt(value));
+            } else if (dataType.equals(Double.class)) {
+                return dataType.cast(Double.parseDouble(value));
+            } else if (dataType.equals(Boolean.class)) {
+                return dataType.cast(Boolean.parseBoolean(value));
+            } else {
+                throw new IllegalArgumentException("Unsupported type: " + dataType);
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid numeric value for config data '%s' : '%s'".formatted(key, value));
+        }
     }
 
     private static Properties loadProperties() {

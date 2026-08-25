@@ -4,17 +4,15 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
-public class CookiesPopup {
+public class CookiesPopup extends BaseComponent {
 
     private static final String POPUP = ".cookies";
     private static final String BUTTONS = ".cookies button";
 
     private static final String NOT_REALLY_NO = "Not really, no";
 
-    private final Page page;
-
     public CookiesPopup(Page page) {
-        this.page = page;
+        super(page);
     }
 
     public boolean isDisplayed() {
@@ -22,16 +20,14 @@ public class CookiesPopup {
     }
 
     public void waitUntilDisplayed() {
-        page.locator(POPUP)
-            .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        waitUntil(POPUP, WaitForSelectorState.VISIBLE);
     }
 
-    public void accept() {
+    public void clickNotReallyButton() {
         page.locator(BUTTONS)
             .filter(new Locator.FilterOptions().setHasText(NOT_REALLY_NO))
             .click();
-        page.locator(POPUP)
-            .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        waitUntil(POPUP, WaitForSelectorState.HIDDEN);
     }
 
     public boolean isClosed() {

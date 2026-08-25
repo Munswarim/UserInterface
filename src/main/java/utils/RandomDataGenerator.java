@@ -1,20 +1,20 @@
 package utils;
 
-import enums.EmailExtension;
-import models.UserInfo;
-
-import org.apache.commons.lang3.RandomStringUtils;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+import org.apache.commons.lang3.RandomStringUtils;
+
+import enums.EmailExtension;
+import models.UserInfo;
+
 public final class RandomDataGenerator {
 
     private static final int EMAIL_NAME_LENGTH = 8;
     private static final int EMAIL_DOMAIN_LENGTH = 6;
-    private static final int PASSWORD_LENGTH = 8;
+    private static final int PASSWORD_LENGTH = 10;
 
     private static final String UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private static final String LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
@@ -35,22 +35,26 @@ public final class RandomDataGenerator {
     }
 
     public static String randomEmailName() {
-        return "qa" + RandomStringUtils.randomAlphabetic(EMAIL_NAME_LENGTH).toLowerCase(Locale.ROOT);
+        return RandomStringUtils.randomAlphabetic(EMAIL_NAME_LENGTH).toLowerCase(Locale.ROOT);
     }
 
     public static String randomEmailDomain() {
         return RandomStringUtils.randomAlphabetic(EMAIL_DOMAIN_LENGTH).toLowerCase(Locale.ROOT);
     }
 
-    public static String randomPassword() {
+    private static String randomValidPassword(String emailName) {
         List<Character> passwordCharacters = new ArrayList<>(PASSWORD_LENGTH);
         passwordCharacters.add(randomCharacter(UPPERCASE));
         passwordCharacters.add(randomCharacter(LOWERCASE));
         passwordCharacters.add(randomCharacter(NUMERIC));
         passwordCharacters.add(randomCharacter(SPECIAL));
 
-        String remainingCharacters = RandomStringUtils
-            .random(PASSWORD_LENGTH - passwordCharacters.size(), PASSWORD_CHARACTERS);
+        if (emailName != null) {
+            passwordCharacters.add(randomCharacter(emailName));
+        }
+
+        int remainingLength = PASSWORD_LENGTH - passwordCharacters.size();
+        String remainingCharacters = RandomStringUtils.random(remainingLength, PASSWORD_CHARACTERS);
         remainingCharacters.chars().forEach(value -> passwordCharacters.add((char) value));
 
         Collections.shuffle(passwordCharacters);
@@ -59,11 +63,9 @@ public final class RandomDataGenerator {
         return password.toString();
     }
 
-    private static String randomValidPassword(String emailName) {
-        return randomPassword() + emailName.charAt(0) + "1";
-    }
-
     private static char randomCharacter(String characters) {
-        return RandomStringUtils.random(1, characters).charAt(0);
+        final int count = 1;
+        final int firstIndex = 0;
+        return RandomStringUtils.random(count, characters).charAt(firstIndex);
     }
 }

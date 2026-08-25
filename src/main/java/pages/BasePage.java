@@ -25,10 +25,14 @@ public abstract class BasePage {
     }
 
     protected boolean isVisible(String selector) {
-        return locator(selector).count() > 0 && locator(selector).first().isVisible();
+        Locator locator = locator(selector);
+        return locator.count() > 0 && locator.first().isVisible();
     }
 
     protected String textOf(String selector) {
-        return locator(selector).first().textContent().trim();
+        String text = locator(selector).first().textContent();
+        return text != null ? text.trim() : "";
     }
+
+    public abstract boolean isOpened();
 }

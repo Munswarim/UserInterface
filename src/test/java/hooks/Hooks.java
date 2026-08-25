@@ -1,5 +1,7 @@
 package hooks;
 
+import java.io.ByteArrayInputStream;
+
 import com.microsoft.playwright.Page;
 
 import config.DriverFactory;
@@ -9,8 +11,6 @@ import io.cucumber.java.Scenario;
 import io.qameta.allure.Allure;
 import stepDefinitions.TestContext;
 import utils.FileUtils;
-
-import java.io.ByteArrayInputStream;
 
 public class Hooks {
 

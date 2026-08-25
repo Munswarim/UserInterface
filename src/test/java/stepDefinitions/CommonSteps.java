@@ -1,10 +1,10 @@
 package stepDefinitions;
 
+import org.testng.Assert;
+
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import org.testng.Assert;
 
 public class CommonSteps {
 
@@ -20,7 +20,7 @@ public class CommonSteps {
 
     @When("User clicks the HERE link")
     public void clickHereLinkToStartGame() {
-        TestContext.homePage().startGame();
+        TestContext.homePage().clickHereToStart();
     }
 
     @Then("Card {int} is open")

@@ -1,19 +1,15 @@
 package stepDefinitions;
 
-import io.cucumber.java.en.Then;
-
 import org.testng.Assert;
+
+import io.cucumber.java.en.Then;
 
 public class TimerSteps {
 
     @Then("Timer starts from {string}")
-    public void timerStartsFrom(String expectedPrefix) {
-        if (TestContext.homePage().isOpened()) {
-            TestContext.homePage().startGame();
-        }
-        Assert.assertTrue(
-            TestContext.navigationBar().timerText().startsWith(expectedPrefix),
-            "Timer should start with " + expectedPrefix + " but was " + TestContext.navigationBar().timerText()
-        );
+    public void timerStartsFrom(String expectedStartTime) {
+        String actualStartTime = TestContext.cardOnePage().stopwatch().timerText();
+        Assert.assertEquals(actualStartTime, expectedStartTime,
+            "Timer started from %s instead of %s".formatted(actualStartTime, expectedStartTime));
     }
 }

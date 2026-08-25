@@ -2,17 +2,16 @@ package components;
 
 import com.microsoft.playwright.Page;
 
-public class Stopwatch {
+public class Stopwatch extends BaseComponent {
 
     private static final String TIMER = ".timer";
 
-    private final Page page;
-
     public Stopwatch(Page page) {
-        this.page = page;
+        super(page);
     }
 
     public String timerText() {
-        return page.locator(TIMER).first().textContent().trim();
+        String text = page.locator(TIMER).textContent();
+        return text != null ? text.trim() : "";
     }
 }
